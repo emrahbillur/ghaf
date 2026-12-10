@@ -531,7 +531,9 @@ let
             jetpackSource = jetpack-nixos;
           }
         else
-          host.pkgs.nvidia-jetpack.${if nvmeFlash then "signedNvmeFlashScript" else "signedFlashScript"};
+          host.config.hardware.nvidia-jetpack.firmwarePkgs.${
+            if nvmeFlash then "signedNvmeFlashScript" else "signedFlashScript"
+          };
       noSB = mkFlasher false defaultStorage;
       # Targets that already enable secureboot unconditionally get the identical
       # derivation back from `mkForce true`, so skip the second fixpoint entirely.
